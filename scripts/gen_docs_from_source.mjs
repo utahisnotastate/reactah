@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { COMPARISON_ROWS, GALLERY_ITEMS, TEMPLATES_CATALOG, TUTORIALS } from "./docs_content.mjs";
+import { PLAYGROUNDS_HTML, PLAYGROUNDS_JS } from "./docs_playgrounds.mjs";
 import { DOCS_CSS } from "./docs_styles.mjs";
 
 const SOURCE_FILES = [
@@ -179,6 +180,7 @@ function buildDocsSite(rootDir = process.cwd()) {
 
       <nav class="nav-links" role="tablist" aria-label="Primary Sections">
         <button type="button" class="nav-pill active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-pill" data-tab="playgrounds">Live Playgrounds</button>
         <button type="button" class="nav-pill" data-tab="gallery">Utah Design Gallery</button>
         <button type="button" class="nav-pill" data-tab="templates">Templates Pro</button>
         <button type="button" class="nav-pill" data-tab="tutorials">8 Tutorials</button>
@@ -210,11 +212,13 @@ function buildDocsSite(rootDir = process.cwd()) {
         zero-unsafe Rust verification kernels, and a Creative-Tim-style template ecosystem.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-gold" data-jump="gallery">Explore 10-Category Component Gallery</button>
-        <button type="button" class="btn btn-cyan" data-jump="tutorials">Start 8-Lesson Tutorial Track</button>
-        <button type="button" class="btn" data-jump="templates">Browse Pro Templates</button>
-        <div style="flex:1 1 240px; max-width:360px;">
-          <input id="globalSearch" class="input" placeholder="Filter tutorials, gallery, or ${entries.length} APIs (Ctrl+K)..." />
+        <button type="button" class="btn btn-gold" data-jump="playgrounds">Launch 8 Live Playgrounds</button>
+        <button type="button" class="btn btn-cyan" data-jump="gallery">Utah Design Gallery</button>
+        <button type="button" class="btn" data-jump="templates">Pro Templates</button>
+        <button type="button" id="openCmdBtn" class="btn btn-sm"><kbd>Ctrl+K</kbd> Command Bar</button>
+        <a class="btn btn-sm" href="https://utahcreates.com/store/reactah/" target="_blank" rel="noreferrer">Buy Pro on utahcreates.com &rarr;</a>
+        <div style="flex:1 1 220px; max-width:300px;">
+          <input id="globalSearch" class="input" placeholder="Filter ${entries.length} APIs, gallery & tutorials..." />
         </div>
       </div>
 
@@ -263,6 +267,18 @@ function buildDocsSite(rootDir = process.cwd()) {
         <div class="card"><span class="kicker">Spring Physics</span><h3 style="margin:6px 0; font-size:1.7rem;">&lt; 1e-12</h3><p class="muted" style="font-size:0.84rem;">Exact closed-form semigroup invariance across 60Hz–240Hz.</p></div>
         <div class="card"><span class="kicker">Cloud Dependency</span><h3 style="margin:6px 0; font-size:1.7rem;">\$0 / mo</h3><p class="muted" style="font-size:0.84rem;"><code>cloud_required: false</code> — runs 100% on 127.0.0.1.</p></div>
       </div>
+    </section>
+
+    <!-- Panel 1B: Live Interactive Playgrounds (All 8 Components) -->
+    <section id="panel-playgrounds" class="panel">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Zero-Setup Interactive Sandboxes</span>
+          <h2>Live Playgrounds — Try Every Reactah Component Right Here</h2>
+        </div>
+        <span class="badge badge-gold">100% Live in Browser · Daylight Default</span>
+      </div>
+      ${PLAYGROUNDS_HTML}
     </section>
 
     <!-- Panel 2: 10-Category Utah Design Component Gallery -->
@@ -417,6 +433,14 @@ function buildDocsSite(rootDir = process.cwd()) {
       <span>Merkle Docs SHA-256: <code>${digest.slice(0, 16)}</code> · ${entries.length} API symbols · Daylight Default</span>
     </footer>
   </main>
+
+  <!-- Live Ctrl+K Spotlight Command Palette -->
+  <div id="cmdPaletteBackdrop" style="display:none; position:fixed; inset:0; z-index:95; background:rgba(15,23,42,0.55); backdrop-filter:blur(8px); place-items:start center; padding-top:12vh;">
+    <div class="card" style="width:min(560px, 94vw); display:grid; gap:12px;" onclick="event.stopPropagation()">
+      <input id="cmdPaletteInput" class="input" placeholder="Type a command (e.g. Playgrounds, Spring Lab, Gold Mode, Buy Pro)..." />
+      <div id="cmdPaletteList" style="display:grid; gap:6px; max-height:48dvh; overflow-y:auto;"></div>
+    </div>
+  </div>
 
   <!-- Live Interactive Template Preview Modal -->
   <div id="tplModalBackdrop" style="display:none; position:fixed; inset:0; z-index:90; background:rgba(15,23,42,0.58); backdrop-filter:blur(8px); place-items:center; padding:20px;">
@@ -657,6 +681,8 @@ function buildDocsSite(rootDir = process.cwd()) {
     modalBackdrop.addEventListener("click", closeTplModal);
     document.getElementById("tplModalClose").addEventListener("click", closeTplModal);
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTplModal(); });
+
+    ${PLAYGROUNDS_JS}
   </script>
 </body>
 </html>
