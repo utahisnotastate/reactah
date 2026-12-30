@@ -4,7 +4,7 @@
 [![Auto-Docs](https://github.com/utahisnotastate/reactah/actions/workflows/docs-autodeploy.yml/badge.svg)](https://utahisnotastate.github.io/reactah/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/utahisnotastate/reactah)
 
-> *"Utah is not a state... it's a state manager."*
+> **"Trivialize Everything."** — *Bury the Complexity. Promote the Simplicity.*
 
 **Reactah** is a local-first, zero-cloud React 19 UI framework paired with **Utah Design (`@reactah/utah-design`)** — Daylight-first OKLCH optical glass styling inspired by `utahcreates.com` — designed so anyone can build production AI applications in minutes using beginner-friendly components (`<VideoStudioList />` / `<DeepFakeVideoList />`, `<AIChatBox />`, `<SmartSearchTable />`, `<AutoFillForm />`, `<WorkflowBuilder />`, `<VoiceRecorder />`, `<HardwareMonitor />`, `<AICanvas />`, and `<UtahCard />`), backed by deterministic World-A mathematical physics, a zero-unsafe Rust kernel (`crates/reactah_kernel`), and a stateless Path B MCP `2026-07-28` local gateway.
 

@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { COMPARISON_ROWS, GALLERY_ITEMS, TEMPLATES_CATALOG, TUTORIALS } from "./docs_content.mjs";
+import { DEVTOOLS_HTML, DEVTOOLS_JS } from "./docs_devtools.mjs";
 import { PLAYGROUNDS_HTML, PLAYGROUNDS_JS } from "./docs_playgrounds.mjs";
 import { DOCS_CSS } from "./docs_styles.mjs";
 
@@ -59,7 +60,7 @@ function buildDocsSite(rootDir = process.cwd()) {
   const mdLines = [
     "# Reactah — Golden Master Akashic Horizon Docs",
     "",
-    '> *"Utah is not a state... it\'s a state manager."* — Auto-generated directly from source AST.',
+    '> *"Trivialize Everything. Bury the Complexity. Promote the Simplicity."* — Auto-generated directly from source AST.',
     "",
     "## Quick Start (30 Seconds)",
     "",
@@ -180,6 +181,7 @@ function buildDocsSite(rootDir = process.cwd()) {
 
       <nav class="nav-links" role="tablist" aria-label="Primary Sections">
         <button type="button" class="nav-pill active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-pill" data-tab="devtools">Dev Tools</button>
         <button type="button" class="nav-pill" data-tab="playgrounds">Live Playgrounds</button>
         <button type="button" class="nav-pill" data-tab="gallery">Utah Design Gallery</button>
         <button type="button" class="nav-pill" data-tab="templates">Templates Pro</button>
@@ -202,23 +204,21 @@ function buildDocsSite(rootDir = process.cwd()) {
     <!-- Hero Section -->
     <section class="card hero">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="badge"><span class="dot"></span> v1.0 Golden Master · Daylight-First OKLCH · Zero-Cloud Local AI</span>
+        <span class="badge"><span class="dot"></span> Bury the Complexity. Promote the Simplicity. · Daylight-First OKLCH</span>
         <a class="btn btn-sm" href="https://github.com/utahisnotastate/reactah" target="_blank" rel="noreferrer">GitHub Repository &rarr;</a>
       </div>
-      <h1>Utah is not a state&hellip; it&rsquo;s a state manager.</h1>
+      <h1>Trivialize Everything.</h1>
       <p class="hero-sub">
-        <strong>Reactah</strong> is a local-first React 19 AI UI framework paired with <strong>Utah Design</strong>
-        (<code>@reactah/utah-design</code>) — combining drop-in AI components, exact closed-form spring physics,
-        zero-unsafe Rust verification kernels, and a Creative-Tim-style template ecosystem.
+        We buried thousands of lines of state orchestration, local AI &amp; video plumbing, exact spring physics, and design-token architecture beneath clean, declarative React 19 primitives. Ship uncompromising, production-grade AI apps in minutes instead of wrestling edge cases for weeks.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-gold" data-jump="playgrounds">Launch 8 Live Playgrounds</button>
-        <button type="button" class="btn btn-cyan" data-jump="gallery">Utah Design Gallery</button>
-        <button type="button" class="btn" data-jump="templates">Pro Templates</button>
+        <button type="button" class="btn btn-gold" data-jump="devtools">Open Dev Tools</button>
+        <button type="button" class="btn btn-cyan" data-jump="playgrounds">8 Live Playgrounds</button>
+        <button type="button" class="btn" data-jump="gallery">Utah Design Gallery</button>
         <button type="button" id="openCmdBtn" class="btn btn-sm"><kbd>Ctrl+K</kbd> Command Bar</button>
-        <a class="btn btn-sm" href="https://utahcreates.com/store/reactah/" target="_blank" rel="noreferrer">Buy Pro on utahcreates.com &rarr;</a>
-        <div style="flex:1 1 220px; max-width:300px;">
-          <input id="globalSearch" class="input" placeholder="Filter ${entries.length} APIs, gallery & tutorials..." />
+        <a class="btn btn-sm" href="https://utahcreates.com/store/reactah/" target="_blank" rel="noreferrer">Buy Pro Kits &rarr;</a>
+        <div style="flex:1 1 200px; max-width:280px;">
+          <input id="globalSearch" class="input" placeholder="Filter ${entries.length} APIs, tools & tutorials..." />
         </div>
       </div>
 
@@ -241,8 +241,38 @@ function buildDocsSite(rootDir = process.cwd()) {
       </div>
     </section>
 
-    <!-- Panel 1: Overview & Architecture Comparison -->
+    <!-- Panel 1: Overview, Design Philosophy & Architecture Comparison -->
     <section id="panel-overview" class="panel active">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Design Philosophy · Trivialize Everything</span>
+          <h2>Bury the Complexity. Promote the Simplicity.</h2>
+        </div>
+        <span class="badge badge-cyan">4 Core Engineering Pillars</span>
+      </div>
+      <div class="grid-4">
+        <article class="utah-card">
+          <span class="kicker">01 · Kinetic State</span>
+          <h3 style="margin:6px 0;">Zero-Boilerplate Sync</h3>
+          <p class="muted" style="font-size:0.86rem;">Buries optimistic UI mutations, BroadcastChannel tab sync, localStorage persistence, and bounded Undo/Redo under <code>createStore()</code>.</p>
+        </article>
+        <article class="utah-card">
+          <span class="kicker">02 · Drop-In Local AI</span>
+          <h3 style="margin:6px 0;">1-Line AI &amp; Hardware</h3>
+          <p class="muted" style="font-size:0.86rem;">Buries RPCA video stabilization, MRTR nonce security, offline trigram ranking, and CoreS3/NESDR telemetry behind single JSX tags.</p>
+        </article>
+        <article class="utah-card">
+          <span class="kicker">03 · Fluid Geometry</span>
+          <h3 style="margin:6px 0;">Daylight OKLCH Glass</h3>
+          <p class="muted" style="font-size:0.86rem;">Buries WCAG AAA contrast math, container-query splits, and pointer specular lighting beneath declarative <code>&lt;UtahCard /&gt;</code> props.</p>
+        </article>
+        <article class="utah-card">
+          <span class="kicker">04 · Exact Physics</span>
+          <h3 style="margin:6px 0;">Zero-Drift Motion</h3>
+          <p class="muted" style="font-size:0.86rem;">Buries closed-form damped harmonic oscillators (60Hz == 240Hz) and reduced-motion accessibility behind <code>useSpring()</code>.</p>
+        </article>
+      </div>
+
       <div class="section-head">
         <div>
           <span class="kicker">Why Reactah + Utah Design</span>
@@ -267,6 +297,18 @@ function buildDocsSite(rootDir = process.cwd()) {
         <div class="card"><span class="kicker">Spring Physics</span><h3 style="margin:6px 0; font-size:1.7rem;">&lt; 1e-12</h3><p class="muted" style="font-size:0.84rem;">Exact closed-form semigroup invariance across 60Hz–240Hz.</p></div>
         <div class="card"><span class="kicker">Cloud Dependency</span><h3 style="margin:6px 0; font-size:1.7rem;">\$0 / mo</h3><p class="muted" style="font-size:0.84rem;"><code>cloud_required: false</code> — runs 100% on 127.0.0.1.</p></div>
       </div>
+    </section>
+
+    <!-- Panel 1A: Interactive Developer-Trivializing Tools -->
+    <section id="panel-devtools" class="panel">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Trivialize Everything · Browser Utilities</span>
+          <h2>Interactive Dev Tools — Collapse Hours of Plumbing into Clicks</h2>
+        </div>
+        <span class="badge badge-gold">4 Instant Code &amp; Config Generators</span>
+      </div>
+      ${DEVTOOLS_HTML}
     </section>
 
     <!-- Panel 1B: Live Interactive Playgrounds (All 8 Components) -->
@@ -683,6 +725,7 @@ function buildDocsSite(rootDir = process.cwd()) {
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTplModal(); });
 
     ${PLAYGROUNDS_JS}
+    ${DEVTOOLS_JS}
   </script>
 </body>
 </html>

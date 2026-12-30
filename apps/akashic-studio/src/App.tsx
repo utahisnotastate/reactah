@@ -51,7 +51,7 @@ function StudioWorkspace(): React.JSX.Element {
         <div>
           <h1 style={{ margin: 0, fontSize: "1.4rem" }}>Reactah — {title}</h1>
           <small style={{ color: "var(--rt-muted)" }}>
-            &ldquo;Utah is not a state... it&apos;s a state manager.&rdquo; Press Ctrl+K for Command Bar.
+            Trivialize Everything — Bury the Complexity. Promote the Simplicity. Press Ctrl+K for Command Bar.
           </small>
         </div>
 

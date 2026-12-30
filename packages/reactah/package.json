@@ -1,7 +1,7 @@
 {
   "name": "reactah",
   "version": "1.0.0",
-  "description": "Reactah — Utah is not a state... it's a state manager. Local-first React 19 AI UI framework.",
+  "description": "Reactah — Trivialize Everything. Bury the Complexity, Promote the Simplicity. Local-first React 19 AI UI framework.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

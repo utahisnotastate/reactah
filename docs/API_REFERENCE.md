@@ -1,6 +1,6 @@
 # Reactah — Golden Master Akashic Horizon Docs
 
-> *"Utah is not a state... it's a state manager."* — Auto-generated directly from source AST.
+> *"Trivialize Everything. Bury the Complexity. Promote the Simplicity."* — Auto-generated directly from source AST.
 
 ## Quick Start (30 Seconds)
 
