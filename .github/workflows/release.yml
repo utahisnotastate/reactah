@@ -34,6 +34,7 @@ jobs:
           npm pack --workspace create-reactah-app --pack-destination release-artifacts
           npm pack --workspace reactah-cli --pack-destination release-artifacts
           zip -r release-artifacts/utah-saas-dashboard-template.zip templates/utah-saas-dashboard -x "*/node_modules/*" "*/dist/*"
+          zip -r release-artifacts/obsidian-creator-studio-template.zip templates/obsidian-creator-studio -x "*/node_modules/*" "*/dist/*"
           sha256sum release-artifacts/*.tgz release-artifacts/*.zip > release-artifacts/SHA256SUMS.txt
 
       - name: Create GitHub Release
