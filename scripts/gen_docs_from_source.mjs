@@ -10,6 +10,7 @@ const SOURCE_FILES = [
   { rel: "packages/reactah/src/devtools/ReactahDevTools.tsx", category: "DevTools" },
   { rel: "packages/reactah/src/workers/localAiWorker.ts", category: "Offline Worker" },
   { rel: "packages/utah-design/src/components/UtahCard.tsx", category: "Utah Design" },
+  { rel: "packages/utah-design/src/components/UtahPrimitives.tsx", category: "Utah Design" },
 ];
 
 const TUTORIALS = [

@@ -37,8 +37,16 @@ cd my-ai-app && npm install && npm run dev:all
 | `useSpring` | Motion | `packages/reactah/src/motion/useSpring.ts` | Beginner-friendly 1-line spring animation hook honoring prefers-reduced-motion. Complexity: Time O(1) per animation frame, Space O(1). |
 | `useStore` | Core | `packages/reactah/src/core/reactahCore.tsx` | Reads a reactive slice from any ReactahStore without unnecessary re-renders. Complexity: Time O(1), Space O(1). |
 | `useUndo` | Core | `packages/reactah/src/core/reactahCore.tsx` | Adds 1-line bounded Undo / Redo history to any ReactahStore. Complexity: Time O(1) per undo/redo, Space O(limit * \|T\|). |
+| `UtahAccordionCard` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Expandable optical glass accordion card with smooth disclosure state and zero layout jump. |
+| `UtahAlert` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Semantic callout banner for World-A verified states, warnings, and info notices. |
 | `UtahBadge` | Utah Design | `packages/utah-design/src/components/UtahCard.tsx` | Cyber-editorial bullion-gold or telemetry-cyan badge from Utah Design. |
+| `UtahBentoCard` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Container-query responsive Bento Grid card that automatically adapts between stack and split layouts. |
+| `UtahButton` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Multi-variant Utah Design button (gold bullion primary, cyan telemetry, optical glass, ghost, or danger). |
 | `UtahCard` | Utah Design | `packages/utah-design/src/components/UtahCard.tsx` | Flagship Utah Design multi-layer optical glass card with directional gold/cyan specular edge-light, conformal confidence aura, pointer-reactive 3D elevation, container-query slots, and collapsible telemetry strip. |
+| `UtahCommandCard` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Interactive quick-action command launcher card with keyboard shortcut keycap. |
+| `UtahInput` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | Optical glass text input with optional label and monospace telemetry styling. |
+| `UtahMetricCard` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | High-density KPI metric card with delta pill and conformal confidence readout. |
+| `UtahPricingCard` | Utah Design | `packages/utah-design/src/components/UtahPrimitives.tsx` | High-conversion SaaS / template storefront pricing card with bullion-gold recommended bevel. |
 | `VideoStudioList` | Components | `packages/reactah/src/components/index.tsx` | Drop-in local AI video generation list with RPCA compression, NATURA flicker smoothing, and Conformal checks. Complexity: Time O(J) where J = clips.length, Space O(J). |
 | `VoiceRecorder` | Components | `packages/reactah/src/components/index.tsx` | Local click-to-record speech-to-text widget with Causal Cepstral Hilbert noise cleanup. |
 | `WorkflowBuilder` | Components | `packages/reactah/src/components/index.tsx` | Multi-step local agent pipeline runner with deterministic ordering and opaque SQLite handle chaining. |
