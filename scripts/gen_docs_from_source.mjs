@@ -427,7 +427,7 @@ function buildDocsSite(rootDir = process.cwd()) {
           <h2 id="tplModalTitle" style="margin:2px 0 0; font-size:1.3rem;">Template Preview</h2>
         </div>
         <div style="display:flex; gap:8px;">
-          <a class="btn btn-gold btn-sm" href="https://github.com/utahisnotastate/reactah/releases" target="_blank" rel="noreferrer">Releases &amp; Packages</a>
+          <a class="btn btn-gold btn-sm" href="https://utahcreates.com/store/reactah/" target="_blank" rel="noreferrer">Buy on utahcreates.com &rarr;</a>
           <button type="button" id="tplModalClose" class="btn btn-sm">Close (Esc)</button>
         </div>
       </div>

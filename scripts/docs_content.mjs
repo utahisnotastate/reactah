@@ -405,8 +405,8 @@ export const TEMPLATES_CATALOG = [
     pages: "24+ Pages · 60+ Blocks",
     desc: "Enterprise admin & AI ops control plane featuring bento KPIs, RBAC settings, billing screens, and sortable SmartSearchTable views.",
     stack: ["React 19", "UtahCard Pro", "5 OKLCH Modes"],
-    cta: "Preview Pro Spec",
-    href: "https://github.com/utahisnotastate/reactah/blob/main/docs/UTAH_DESIGN_STOREFRONT_PLAN.md",
+    cta: "Buy on utahcreates.com",
+    href: "https://utahcreates.com/store/reactah/",
   },
   {
     name: "Obsidian Creator Studio",
@@ -416,8 +416,8 @@ export const TEMPLATES_CATALOG = [
     pages: "12 Pages · Portfolio & Store",
     desc: "Inspired by utahcreates.com — editorial studio portfolio, case-study cards, and direct-checkout digital product vault.",
     stack: ["Editorial Glass", "Direct PayPal", "CLS = 0"],
-    cta: "Preview Pro Spec",
-    href: "https://github.com/utahisnotastate/reactah/blob/main/docs/UTAH_DESIGN_STOREFRONT_PLAN.md",
+    cta: "Buy on utahcreates.com",
+    href: "https://utahcreates.com/store/reactah/",
   },
   {
     name: "Local AI Video Foundry",
@@ -427,8 +427,8 @@ export const TEMPLATES_CATALOG = [
     pages: "14 Views · GPU Queue UI",
     desc: "Turnkey local video generation workbench built on <VideoStudioList />, <AICanvas />, VRAM simplex monitors, and slide-over clip inspectors.",
     stack: ["utahML", "NATURA LTC", "RPCA Engine"],
-    cta: "Preview Pro Spec",
-    href: "https://github.com/utahisnotastate/reactah/blob/main/docs/UTAH_DESIGN_STOREFRONT_PLAN.md",
+    cta: "Buy on utahcreates.com",
+    href: "https://utahcreates.com/store/reactah/",
   },
   {
     name: "Hardware & IoT Mission Control",
@@ -438,8 +438,8 @@ export const TEMPLATES_CATALOG = [
     pages: "10 HUDs · Live Telemetry",
     desc: "Bench observability suite for M5Stack CoreS3 Port A I2C (CRC16-CCITT), receive-only NESDR SMArt v5 PSD waterfall, and CUSUM drift alerts.",
     stack: ["CoreS3", "NESDR v5", "Rust Kernel"],
-    cta: "Preview Pro Spec",
-    href: "https://github.com/utahisnotastate/reactah/blob/main/docs/UTAH_DESIGN_STOREFRONT_PLAN.md",
+    cta: "Buy on utahcreates.com",
+    href: "https://utahcreates.com/store/reactah/",
   },
   {
     name: "AI Agent & MCP Workflow Studio",
@@ -449,7 +449,7 @@ export const TEMPLATES_CATALOG = [
     pages: "16 Views · Node Pipeline",
     desc: "Visual multi-agent orchestrator with <WorkflowBuilder />, MRTR confirmation modals, SQLite WAL handle inspection, and local Ollama chat.",
     stack: ["MCP 2026-07-28", "Ollama Local", "SQLite WAL"],
-    cta: "Preview Pro Spec",
-    href: "https://github.com/utahisnotastate/reactah/blob/main/docs/UTAH_DESIGN_STOREFRONT_PLAN.md",
+    cta: "Buy on utahcreates.com",
+    href: "https://utahcreates.com/store/reactah/",
   },
 ];
