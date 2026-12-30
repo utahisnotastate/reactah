@@ -141,7 +141,10 @@ function buildDocsSite(rootDir = process.cwd()) {
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
         ${tpl.stack.map((s) => `<span class="badge">${escapeHtml(s)}</span>`).join("")}
       </div>
-      <a class="btn ${tpl.cat === "free" ? "btn-cyan" : "btn-gold"} btn-sm" href="${escapeHtml(tpl.href)}" target="_blank" rel="noreferrer">${escapeHtml(tpl.cta)} &rarr;</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn ${tpl.cat === "free" ? "btn-cyan" : "btn-gold"} btn-sm tpl-preview-btn" data-tpl="${escapeHtml(tpl.name)}">Live Preview</button>
+        <a class="btn btn-sm" href="${escapeHtml(tpl.href)}" target="_blank" rel="noreferrer">${escapeHtml(tpl.cta)} &rarr;</a>
+      </div>
     </article>`
   ).join("\n");
 
@@ -271,6 +274,48 @@ function buildDocsSite(rootDir = process.cwd()) {
         </div>
         <span class="badge badge-cyan">Switch Light / Obsidian / Gold / Cyan / Wire above to restyle live</span>
       </div>
+
+      <!-- Live Interactive UtahCard Customizer -->
+      <div class="card" style="display:grid; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="kicker">Live Interactive Customizer</span>
+            <h3 style="margin:4px 0 0;">Tune Your Flagship <code>&lt;UtahCard /&gt;</code> in Real Time</h3>
+          </div>
+          <button type="button" id="copyCustomJsx" class="btn btn-gold btn-sm">Copy Generated JSX</button>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <div style="display:grid; gap:12px;">
+            <label style="display:grid; gap:4px; font-size:0.86rem;">
+              <span>Conformal Confidence: <strong id="lblConf">0.96</strong></span>
+              <input id="slConf" type="range" min="0.50" max="0.99" step="0.01" value="0.96" />
+            </label>
+            <label style="display:grid; gap:4px; font-size:0.86rem;">
+              <span>Corner Radius: <strong id="lblRad">20px</strong></span>
+              <input id="slRad" type="range" min="8" max="32" step="2" value="20" />
+            </label>
+            <label style="display:grid; gap:4px; font-size:0.86rem;">
+              <span>Card Title</span>
+              <input id="inTitle" class="input" value="Utah Design Optical Card" />
+            </label>
+            <pre style="margin:0;"><code id="customJsxOut">&lt;UtahCard title="Utah Design Optical Card" confidence={0.96} modelTag="utahML + NATURA" vramUsage="1.4 GB" /&gt;</code></pre>
+          </div>
+          <article class="utah-card" id="customPreviewCard" style="border-radius:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong id="prevTitle">Utah Design Optical Card</strong>
+              <span class="badge badge-gold" id="prevBadge">CONF 96.0%</span>
+            </div>
+            <p class="muted" style="margin:10px 0;">
+              Move your mouse over this card while dragging the sliders to inspect optical glass border lighting and conformal aura scaling.
+            </p>
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle); font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between;">
+              <span>MODEL: utahML + NATURA</span>
+              <span id="prevConfMono">CONFORMAL: 0.960</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
       <div class="grid-2">${galleryHtml}</div>
     </section>
 
@@ -372,6 +417,23 @@ function buildDocsSite(rootDir = process.cwd()) {
       <span>Merkle Docs SHA-256: <code>${digest.slice(0, 16)}</code> · ${entries.length} API symbols · Daylight Default</span>
     </footer>
   </main>
+
+  <!-- Live Interactive Template Preview Modal -->
+  <div id="tplModalBackdrop" style="display:none; position:fixed; inset:0; z-index:90; background:rgba(15,23,42,0.58); backdrop-filter:blur(8px); place-items:center; padding:20px;">
+    <div class="card" style="width:min(920px, 96vw); max-height:88dvh; overflow-y:auto; display:grid; gap:16px;" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
+        <div>
+          <span class="kicker">Interactive Live Template Preview</span>
+          <h2 id="tplModalTitle" style="margin:2px 0 0; font-size:1.3rem;">Template Preview</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a class="btn btn-gold btn-sm" href="https://github.com/utahisnotastate/reactah/releases" target="_blank" rel="noreferrer">Releases &amp; Packages</a>
+          <button type="button" id="tplModalClose" class="btn btn-sm">Close (Esc)</button>
+        </div>
+      </div>
+      <div id="tplModalBody" style="display:grid; gap:14px;"></div>
+    </div>
+  </div>
 
   <script>
     const root = document.documentElement;
@@ -544,6 +606,57 @@ function buildDocsSite(rootDir = process.cwd()) {
     document.getElementById("springToggle").addEventListener("click", () => {
       target = target === 0 ? 340 : 0;
     });
+
+    // Live Interactive UtahCard Customizer
+    const slConf = document.getElementById("slConf");
+    const slRad = document.getElementById("slRad");
+    const inTitle = document.getElementById("inTitle");
+    const prevCard = document.getElementById("customPreviewCard");
+    const syncCustomCard = () => {
+      const c = Number(slConf.value);
+      const r = Number(slRad.value);
+      const t = inTitle.value || "Utah Design Optical Card";
+      document.getElementById("lblConf").textContent = c.toFixed(2);
+      document.getElementById("lblRad").textContent = r + "px";
+      document.getElementById("prevTitle").textContent = t;
+      document.getElementById("prevBadge").textContent = "CONF " + (c * 100).toFixed(1) + "%";
+      document.getElementById("prevConfMono").textContent = "CONFORMAL: " + c.toFixed(3);
+      prevCard.style.borderRadius = r + "px";
+      document.getElementById("customJsxOut").textContent =
+        '<UtahCard title="' + t.replace(/"/g, "'") + '" confidence={' + c.toFixed(2) + '} modelTag="utahML + NATURA" vramUsage="1.4 GB" />';
+    };
+    slConf.addEventListener("input", syncCustomCard);
+    slRad.addEventListener("input", syncCustomCard);
+    inTitle.addEventListener("input", syncCustomCard);
+    document.getElementById("copyCustomJsx").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("customJsxOut").textContent);
+      const btn = document.getElementById("copyCustomJsx");
+      btn.textContent = "Copied JSX!";
+      setTimeout(() => { btn.textContent = "Copy Generated JSX"; }, 1400);
+    });
+
+    // Live Creative-Tim-Style Template Preview Modal
+    const TPL_MOCKS = {
+      "Utah SaaS Dashboard Pro": '<div class="grid-3"><div class="utah-card"><span class="kicker">MRR</span><h3 style="margin:6px 0;">$48,920</h3><span class="badge badge-cyan">+18.4% MoM</span></div><div class="utah-card"><span class="kicker">Active AI Seats</span><h3 style="margin:6px 0;">1,284</h3><span class="badge badge-gold">99.98% SLA</span></div><div class="utah-card"><span class="kicker">Local Latency</span><h3 style="margin:6px 0;">14 ms</h3><span class="badge">Zero-Cloud</span></div></div><div class="table-wrap"><table><thead><tr><th>Customer Workspace</th><th>Plan</th><th>Conformal Lock</th><th>Status</th></tr></thead><tbody><tr><td>Acme Robotics</td><td>Agency ($499/yr)</td><td>0.972</td><td><span class="badge badge-cyan">Active</span></td></tr><tr><td>Horizon Media</td><td>All-Access ($199/yr)</td><td>0.961</td><td><span class="badge badge-gold">Verified</span></td></tr></tbody></table></div>',
+      "Obsidian Creator Studio": '<div class="utah-card" style="padding:26px;"><span class="kicker">utahcreates.com Editorial Lineage</span><h3 style="margin:8px 0; font-size:1.5rem;">Independent AI Software, Hardware &amp; Design Foundry</h3><p class="muted">Showcase flagship projects, publish interactive tutorials, and sell digital kits via Direct PayPal / Stripe checkout with zero platform fees.</p><div style="display:flex; gap:8px; margin-top:14px;"><button class="btn btn-gold btn-sm">Launch Storefront</button><button class="btn btn-cyan btn-sm">View Case Studies</button></div></div>',
+      "Local AI Video Foundry": '<div class="grid-2"><div class="utah-card"><span class="badge badge-gold">RPCA 14% Sparse</span><h3 style="margin:8px 0;">Avatar Briefing — Scene 01</h3><p class="muted">utahML + NATURA Liquid Stabilizer · 0 healed retries · 95% Conformal Lock.</p></div><div class="utah-card"><span class="badge badge-cyan">VRAM Simplex: 6.4 / 12 GB</span><h3 style="margin:8px 0;">Product Walkthrough — Scene 02</h3><p class="muted">Queued on local GPU · Zero cloud inference cost.</p></div></div>',
+      "Hardware & IoT Mission Control": '<div class="grid-3"><div class="utah-card"><span class="kicker">M5Stack CoreS3</span><h3 style="margin:6px 0;">Port A 3.305 V</h3><span class="badge badge-cyan">CRC16-CCITT OK</span></div><div class="utah-card"><span class="kicker">NESDR SMArt v5</span><h3 style="margin:6px 0;">-92.4 dBm</h3><span class="badge badge-gold">RX-Only Verified</span></div><div class="utah-card"><span class="kicker">CUSUM Sentinel</span><h3 style="margin:6px 0;">S = 0.00</h3><span class="badge">Nominal</span></div></div>',
+      "AI Agent & MCP Workflow Studio": '<div class="grid-3"><div class="utah-card"><strong>1. Read CoreS3</strong><p class="muted">Handle: rh_92f1a8</p><span class="badge badge-cyan">Verified</span></div><div class="utah-card"><strong>2. Scan NESDR RF</strong><p class="muted">Handle: rh_44c9e2</p><span class="badge badge-cyan">Verified</span></div><div class="utah-card"><strong>3. Fuse Snapshot</strong><p class="muted">MRTR Nonce: Burned</p><span class="badge badge-gold">Completed</span></div></div>',
+      "Akashic AI Studio Starter": '<div class="utah-card"><span class="badge badge-cyan">Included Free (MIT) in this Repo</span><h3 style="margin:8px 0;">Full 8-Tab Reactah Studio</h3><p class="muted">Run <code>npm install &amp;&amp; npm run dev</code> in <code>c:\\code\\reactah</code> to launch Video Studio, AI Chat, Smart Table, Auto-Fill Form, Workflows, Voice Studio, AI Canvas, and Hardware Monitor.</p></div>'
+    };
+    const modalBackdrop = document.getElementById("tplModalBackdrop");
+    const closeTplModal = () => { modalBackdrop.style.display = "none"; };
+    document.querySelectorAll(".tpl-preview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.tpl;
+        document.getElementById("tplModalTitle").textContent = name;
+        document.getElementById("tplModalBody").innerHTML = TPL_MOCKS[name] || '<p class="muted">Interactive preview ready.</p>';
+        modalBackdrop.style.display = "grid";
+      });
+    });
+    modalBackdrop.addEventListener("click", closeTplModal);
+    document.getElementById("tplModalClose").addEventListener("click", closeTplModal);
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTplModal(); });
   </script>
 </body>
 </html>

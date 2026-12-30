@@ -1,11 +1,16 @@
 # Reactah — Golden Master Akashic Horizon Edition
 
+[![CI](https://github.com/utahisnotastate/reactah/actions/workflows/ci.yml/badge.svg)](https://github.com/utahisnotastate/reactah/actions/workflows/ci.yml)
+[![Auto-Docs](https://github.com/utahisnotastate/reactah/actions/workflows/docs-autodeploy.yml/badge.svg)](https://utahisnotastate.github.io/reactah/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/utahisnotastate/reactah)
+
 > *"Utah is not a state... it's a state manager."*
 
-**Reactah** is a local-first, zero-cloud React 19 UI framework designed so anyone can build production AI applications in minutes using beginner-friendly components (`<VideoStudioList />` / `<DeepFakeVideoList />`, `<AIChatBox />`, `<SmartSearchTable />`, `<AutoFillForm />`, `<WorkflowBuilder />`, `<VoiceRecorder />`, `<HardwareMonitor />`, `<AICanvas />`), backed by deterministic World-A mathematical physics, a zero-unsafe Rust kernel (`crates/reactah_kernel`), and a stateless Path B MCP `2026-07-28` local gateway.
+**Reactah** is a local-first, zero-cloud React 19 UI framework paired with **Utah Design (`@reactah/utah-design`)** — Daylight-first OKLCH optical glass styling inspired by `utahcreates.com` — designed so anyone can build production AI applications in minutes using beginner-friendly components (`<VideoStudioList />` / `<DeepFakeVideoList />`, `<AIChatBox />`, `<SmartSearchTable />`, `<AutoFillForm />`, `<WorkflowBuilder />`, `<VoiceRecorder />`, `<HardwareMonitor />`, `<AICanvas />`, and `<UtahCard />`), backed by deterministic World-A mathematical physics, a zero-unsafe Rust kernel (`crates/reactah_kernel`), and a stateless Path B MCP `2026-07-28` local gateway.
 
-- **GitHub Repository**: [github.com/utahisnotastate/reactah](https://github.com/utahisnotastate/reactah)
-- **Live Documentation & Interactive Tutorial Site**: [utahisnotastate.github.io/reactah](https://utahisnotastate.github.io/reactah/)
+- **Live Interactive Docs, 8 Tutorials, Utah Design Gallery & Template Previews**: [utahisnotastate.github.io/reactah](https://utahisnotastate.github.io/reactah/)
+- **GitHub Releases & Tarballs**: [github.com/utahisnotastate/reactah/releases](https://github.com/utahisnotastate/reactah/releases)
+- **Utah Design Pro Storefront Blueprint**: [docs/UTAH_DESIGN_STOREFRONT_PLAN.md](docs/UTAH_DESIGN_STOREFRONT_PLAN.md)
 
 ---
 
