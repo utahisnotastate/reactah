@@ -1,0 +1,19 @@
+{
+  "name": "reactah",
+  "edition": "Golden Master Akashic Horizon",
+  "version": "1.0.0",
+  "repository": "https://github.com/utahisnotastate/reactah",
+  "docs_url": "https://utahisnotastate.github.io/reactah/",
+  "cloud_required": false,
+  "mcp_spec": "2026-07-28",
+  "loopback_gateway": "http://127.0.0.1:8723/mcp",
+  "rust_kernel_crate": "crates/reactah_kernel",
+  "python_engine": "server/reactah_engine.py",
+  "hardware_bridge": "server/hardware_telemetry_worker.py",
+  "sovereign_ip_owner": "Utah Hans (utahisnotastate)",
+  "sovereign_dependencies": [
+    "utahML",
+    "natura",
+    "reactah"
+  ]
+}

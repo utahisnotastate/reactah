@@ -1,0 +1,50 @@
+name: Reactah Full CI Verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify-reactah:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce Zero-Leak Rebrand Guard
+        run: node scripts/verify_rebrand.mjs
+
+      - name: Verify Rust Zero-Unsafe Kernel
+        run: |
+          cargo test --manifest-path crates/reactah_kernel/Cargo.toml
+          cargo clippy --manifest-path crates/reactah_kernel/Cargo.toml --all-targets -- -D warnings
+
+      - name: Verify Python World-A Math, Engine, Hardware Bridge & MCP Gateway
+        run: |
+          pip install --quiet -r server/requirements.txt
+          python scripts/verify_all_math.py
+          python server/reactah_engine.py
+          python server/hardware_telemetry_worker.py
+          pytest -q server/tests/test_gateway.py
+
+      - name: Install, Typecheck & Build Monorepo
+        run: |
+          npm install
+          npm run typecheck
+          npm run build
+
+      - name: Smoke Test create-reactah-app Scaffolder
+        run: |
+          node packages/create-reactah-app/bin/create-reactah-app.mjs /tmp/reactah-smoke --template ai-studio
+          test -f /tmp/reactah-smoke/src/App.tsx
+          test -f /tmp/reactah-smoke/sku_manifest.json

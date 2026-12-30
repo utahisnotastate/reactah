@@ -1,0 +1,65 @@
+name: Reactah Auto-Docs & Tutorial Site Deploy
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "packages/**"
+      - "server/**"
+      - "scripts/**"
+      - "docs/**"
+      - "crates/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "reactah-pages"
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Deterministic World-A Math & Engine Invariants
+        run: |
+          pip install --quiet numpy scipy sympy
+          python scripts/verify_all_math.py
+          python server/reactah_engine.py
+          python server/hardware_telemetry_worker.py
+
+      - name: Auto-Generate Interactive Docs & Enforce Merkle Idempotence
+        run: |
+          node scripts/gen_docs_from_source.mjs
+          HASH1=$(sha256sum docs/API_REFERENCE.md | awk '{print $1}')
+          node scripts/gen_docs_from_source.mjs
+          HASH2=$(sha256sum docs/API_REFERENCE.md | awk '{print $1}')
+          test "$HASH1" = "$HASH2"
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs/dist"
+
+  deploy-pages:
+    needs: verify-and-build-docs
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

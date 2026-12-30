@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "reactah-local": {
+      "url": "http://127.0.0.1:8723/mcp",
+      "headers": {
+        "Authorization": "Bearer ${REACTAH_MCP_TOKEN}"
+      },
+      "includeTools": [
+        "chat_local",
+        "video_generate",
+        "table_search",
+        "form_autofill",
+        "voice_transcribe",
+        "hardware_status",
+        "sdr_scan",
+        "workflow_fuse"
+      ]
+    }
+  }
+}

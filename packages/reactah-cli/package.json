@@ -1,0 +1,13 @@
+{
+  "name": "reactah-cli",
+  "version": "1.0.0",
+  "description": "Developer velocity CLI for Reactah: dev launchpad, component injector, doctor preflight, and docs builder.",
+  "type": "module",
+  "bin": {
+    "reactah": "./bin/reactah.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "license": "MIT"
+}

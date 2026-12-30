@@ -1,0 +1,59 @@
+{
+  "name": "reactah",
+  "version": "1.0.0",
+  "description": "Reactah — Utah is not a state... it's a state manager. Local-first React 19 AI UI framework.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/reactahCore.d.ts",
+      "import": "./dist/core/reactahCore.js"
+    },
+    "./core/reactahCore": {
+      "types": "./dist/core/reactahCore.d.ts",
+      "import": "./dist/core/reactahCore.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./motion": {
+      "types": "./dist/motion/useSpring.d.ts",
+      "import": "./dist/motion/useSpring.js"
+    },
+    "./devtools": {
+      "types": "./dist/devtools/ReactahDevTools.d.ts",
+      "import": "./dist/devtools/ReactahDevTools.js"
+    },
+    "./workers": {
+      "types": "./dist/workers/localAiWorker.d.ts",
+      "import": "./dist/workers/localAiWorker.js"
+    },
+    "./styles/reactah.css": "./src/styles/reactah.css"
+  },
+  "files": [
+    "dist",
+    "src/styles/reactah.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT"
+}

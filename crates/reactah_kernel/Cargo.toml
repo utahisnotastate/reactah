@@ -1,0 +1,13 @@
+[package]
+name = "reactah_kernel"
+version = "1.0.0"
+edition = "2021"
+description = "Reactah deterministic zero-unsafe World-A kernel: Split Conformal Observer, Page's CUSUM Drift Sentinel, VRAM Simplex Projection, and Exact Closed-Form Spring Oscillator."
+license = "MIT"
+repository = "https://github.com/utahisnotastate/reactah"
+
+[lib]
+name = "reactah_kernel"
+path = "src/lib.rs"
+
+[dependencies]

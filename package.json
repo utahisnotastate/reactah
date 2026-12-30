@@ -1,0 +1,26 @@
+{
+  "name": "reactah-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reactah — Local-first React 19 AI UI framework with deterministic World-A math kernels, Rust/Python engines, and stateless Path B MCP 2026-07-28 tooling.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @reactah/studio run dev",
+    "build": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/studio run build",
+    "typecheck": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/studio run typecheck",
+    "docs": "node scripts/gen_docs_from_source.mjs",
+    "verify:rebrand": "node scripts/verify_rebrand.mjs",
+    "verify:rust": "cargo test --manifest-path crates/reactah_kernel/Cargo.toml",
+    "verify:math": "py -3.11 scripts/verify_all_math.py && py -3.11 server/reactah_engine.py && py -3.11 server/hardware_telemetry_worker.py",
+    "verify:all": "npm run verify:rebrand && npm run docs && npm run typecheck && npm run build && npm run verify:rust"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utahisnotastate/reactah.git"
+  },
+  "homepage": "https://utahisnotastate.github.io/reactah/",
+  "license": "MIT"
+}

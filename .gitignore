@@ -1,0 +1,22 @@
+# Dependencies & Builds
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local secrets & runtime databases
+.env
+.env.local
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# OS / Editor
+.DS_Store
+Thumbs.db

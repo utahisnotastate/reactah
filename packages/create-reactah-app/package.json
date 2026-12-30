@@ -1,0 +1,13 @@
+{
+  "name": "create-reactah-app",
+  "version": "1.0.0",
+  "description": "Zero-dependency 5-template project scaffolder for Reactah (local-first React 19 AI UI framework).",
+  "type": "module",
+  "bin": {
+    "create-reactah-app": "./bin/create-reactah-app.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "license": "MIT"
+}
