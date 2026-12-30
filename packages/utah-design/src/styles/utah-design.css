@@ -7,6 +7,19 @@
 
 @layer utah.tokens {
   :root,
+  [data-theme="light"] {
+    --utah-obsidian: oklch(0.975 0.006 250);
+    --utah-surface-base: oklch(0.995 0.004 250);
+    --utah-surface-border: oklch(0.82 0.018 255);
+    --utah-cyan: oklch(0.52 0.16 212);
+    --utah-gold: oklch(0.60 0.15 80);
+    --utah-text: oklch(0.17 0.02 260);
+    --utah-muted: oklch(0.44 0.02 260);
+    --utah-radius-xl: 20px;
+    --utah-space-4: 16px;
+    --utah-space-6: 24px;
+  }
+
   [data-theme="dark"] {
     --utah-obsidian: oklch(0.135 0.012 262);
     --utah-surface-base: oklch(0.175 0.018 262);
@@ -15,19 +28,6 @@
     --utah-gold: oklch(0.79 0.14 85);
     --utah-text: oklch(0.96 0.01 255);
     --utah-muted: oklch(0.73 0.02 255);
-    --utah-radius-xl: 20px;
-    --utah-space-4: 16px;
-    --utah-space-6: 24px;
-  }
-
-  [data-theme="light"] {
-    --utah-obsidian: oklch(0.975 0.006 250);
-    --utah-surface-base: oklch(0.99 0.004 250);
-    --utah-surface-border: oklch(0.82 0.018 255);
-    --utah-cyan: oklch(0.54 0.16 212);
-    --utah-gold: oklch(0.62 0.14 82);
-    --utah-text: oklch(0.17 0.02 260);
-    --utah-muted: oklch(0.45 0.02 260);
   }
 }
 

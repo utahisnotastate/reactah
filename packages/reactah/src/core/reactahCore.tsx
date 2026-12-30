@@ -204,7 +204,7 @@ export function useReactah(): ReactahContextValue {
  */
 export function ReactahApp({
   bridge = { url: "http://127.0.0.1:8723/mcp", token: "dev-local-reactah-token" },
-  defaultTheme = "dark",
+  defaultTheme = "light",
   children,
 }: {
   bridge?: LocalBridgeConfig;
