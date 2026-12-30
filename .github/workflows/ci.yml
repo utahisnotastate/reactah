@@ -35,7 +35,7 @@ jobs:
           python scripts/verify_all_math.py
           python server/reactah_engine.py
           python server/hardware_telemetry_worker.py
-          pytest -q server/tests/test_gateway.py
+          python -m pytest -q server/tests/test_gateway.py
 
       - name: Install, Typecheck & Build Monorepo
         run: |
