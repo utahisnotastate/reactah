@@ -349,6 +349,38 @@ function buildDocsSite(rootDir = process.cwd()) {
       box-shadow: 0 0 28px color-mix(in oklch, var(--accent) 45%, transparent);
       will-change: transform;
     }
+    /* Utah Design Live Gallery Styles */
+    .utah-gallery[data-variant="obsidian"] { --ug-accent: oklch(0.87 0.16 200); --ug-gold: oklch(0.79 0.14 85); --ug-bg: oklch(0.15 0.016 262 / 0.82); --ug-border: oklch(0.38 0.03 255 / 0.5); }
+    .utah-gallery[data-variant="gold"] { --ug-accent: oklch(0.82 0.15 85); --ug-gold: oklch(0.88 0.14 90); --ug-bg: oklch(0.14 0.018 75 / 0.85); --ug-border: oklch(0.79 0.14 85 / 0.6); }
+    .utah-gallery[data-variant="cyan"] { --ug-accent: oklch(0.87 0.16 200); --ug-gold: oklch(0.78 0.16 185); --ug-bg: oklch(0.13 0.025 220 / 0.86); --ug-border: oklch(0.82 0.16 200 / 0.6); }
+    .utah-gallery[data-variant="wireframe"] { --ug-accent: oklch(0.87 0.16 200); --ug-gold: oklch(0.79 0.14 85); --ug-bg: transparent; --ug-border: oklch(0.65 0.05 255 / 0.7); }
+    .ug-card {
+      position: relative; border-radius: 20px; padding: 20px;
+      background: var(--ug-bg, var(--surface));
+      border: 1px solid var(--ug-border, var(--border));
+      backdrop-filter: blur(24px) saturate(180%);
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .ug-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), var(--ug-gold, oklch(0.79 0.14 85)) 0%, var(--ug-accent, oklch(0.87 0.16 200)) 38%, transparent 72%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.85;
+    }
+    .ug-btn-gold {
+      background: linear-gradient(135deg, oklch(0.80 0.14 85), oklch(0.68 0.15 72));
+      color: oklch(0.12 0.02 260); border: 0; font-weight: 700;
+    }
+    .ug-btn-cyan {
+      background: color-mix(in oklch, oklch(0.87 0.16 200) 16%, transparent);
+      color: oklch(0.87 0.16 200); border: 1px solid oklch(0.87 0.16 200 / 0.55);
+    }
+    .ug-pill-gold {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; color: oklch(0.82 0.14 85);
+      border: 1px solid oklch(0.82 0.14 85 / 0.5); background: oklch(0.82 0.14 85 / 0.12);
+    }
     footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem; color: var(--muted); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -374,6 +406,7 @@ function buildDocsSite(rootDir = process.cwd()) {
         <input id="globalSearch" class="input" placeholder="Search tutorials or ${entries.length} exported API symbols (Ctrl+K)..." />
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" data-tab="tutorials">6-Lesson Tutorial</button>
+          <button type="button" class="tab-btn" data-tab="utah">Utah Design Gallery</button>
           <button type="button" class="tab-btn" data-tab="api">API Reference (${entries.length})</button>
           <button type="button" class="tab-btn" data-tab="playground">Spring Playground</button>
           <button type="button" class="tab-btn" data-tab="ops">Autonomous Ops</button>
@@ -383,6 +416,76 @@ function buildDocsSite(rootDir = process.cwd()) {
 
     <section id="panel-tutorials" class="panel active">
       <div class="grid-2">${tutorialCardsHtml}</div>
+    </section>
+
+    <section id="panel-utah" class="panel">
+      <div id="utahGallery" class="utah-gallery" data-variant="obsidian" style="display:grid; gap:18px;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0;">Utah Design — Multi-Variant Component Gallery</h2>
+            <small class="muted">Switch styling modes live across every web element below (utahcreates.com obsidian/gold/cyan OKLCH lineage).</small>
+          </div>
+          <div class="tabs" id="utahVariants">
+            <button type="button" class="tab-btn active" data-uvar="obsidian">Obsidian Glass</button>
+            <button type="button" class="tab-btn" data-uvar="gold">Bullion Gold</button>
+            <button type="button" class="tab-btn" data-uvar="cyan">Telemetry Cyan</button>
+            <button type="button" class="tab-btn" data-uvar="wireframe">Wireframe</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="ug-card" id="liveUtahCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>Flagship &lt;UtahCard /&gt; (Hover to Tilt)</strong>
+              <span class="ug-pill-gold">CONF 96.4%</span>
+            </div>
+            <p class="muted" style="margin-top:10px;">
+              Pointer-tracking gold &rarr; cyan specular edge-light, conformal confidence aura, 3D elevation,
+              and collapsible telemetry strip.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="button" class="btn ug-btn-gold">Gold Primary</button>
+              <button type="button" class="btn ug-btn-cyan">Cyan Telemetry</button>
+              <button type="button" class="btn">Optical Glass</button>
+            </div>
+            <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--border); font-family:monospace; font-size:0.78rem; color:var(--muted); display:flex; justify-content:space-between;">
+              <span>MODEL: utahML + NATURA</span>
+              <span>VRAM: 1.4 GB / 12 GB</span>
+            </div>
+          </article>
+
+          <article class="ug-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Form Controls, Badges &amp; Telemetry</strong>
+              <span class="badge"><span class="dot"></span> Zero-Cloud</span>
+            </div>
+            <div style="display:grid; gap:10px; margin-top:12px;">
+              <input class="input" placeholder="Floating glass input (e.g. Search local models...)" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="ug-pill-gold">UTAH DESIGN PRO</span>
+                <span class="badge">RPCA 14% Sparse</span>
+                <span class="badge">MCP 2026-07-28</span>
+                <span class="badge">CLS = 0</span>
+              </div>
+              <div style="padding:10px 12px; border-radius:12px; border:1px solid var(--ug-border, var(--border)); font-size:0.86rem;">
+                <strong>World-A Verified Alert:</strong> Exact closed-form spring physics + CRC16 hardware safety locked.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card" style="display:grid; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Utah Design Pro — Turnkey Template Marketplace (Creative-Tim-Style Catalog)</h3>
+            <span class="ug-pill-gold">MIT Core + Pro Templates ($59&ndash;$499)</span>
+          </div>
+          <div class="grid-3">
+            <div class="ug-card"><strong>Utah SaaS Dashboard Pro</strong><p class="muted">24+ React 19 views, bento KPIs, SmartSearchTable.</p><span class="ug-pill-gold">$79 Single</span></div>
+            <div class="ug-card"><strong>Obsidian Creator Studio</strong><p class="muted">utahcreates.com editorial lineage, direct checkout.</p><span class="ug-pill-gold">$59 Single</span></div>
+            <div class="ug-card"><strong>All-Access Founder Vault</strong><p class="muted">All 12+ templates, 10 UtahCard variants, monthly drops.</p><span class="ug-pill-gold">$199/yr · $499 LT</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="panel-api" class="panel">
@@ -552,6 +655,35 @@ function buildDocsSite(rootDir = process.cwd()) {
     });
     document.getElementById("springToggle").addEventListener("click", () => {
       target = target === 0 ? 320 : 0;
+    });
+
+    // Live Utah Design Variant Switcher & Specular Tilt
+    const ug = document.getElementById("utahGallery");
+    document.querySelectorAll("#utahVariants [data-uvar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#utahVariants [data-uvar]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ug.setAttribute("data-variant", btn.dataset.uvar);
+      });
+    });
+    document.querySelectorAll(".ug-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / Math.max(r.width, 1);
+        const py = (e.clientY - r.top) / Math.max(r.height, 1);
+        card.style.setProperty("--mx", Math.round(px * 100) + "%");
+        card.style.setProperty("--my", Math.round(py * 100) + "%");
+        card.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
+        card.style.setProperty("--ty", "-3px");
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "0%");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--ty", "0px");
+      });
     });
   </script>
 </body>
