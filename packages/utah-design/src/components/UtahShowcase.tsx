@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CopyIslandSnippet, SpringPhaseLens, useSpring } from "reactah";
 
 export interface WorkbenchTab {
@@ -342,18 +343,18 @@ export function UtahDocDrawer({
   if (!open) return null;
   const active = chapters.find((c) => c.id === selectedId) || chapters[0];
 
-  return (
+  const drawerUi = (
     <div className="utah-drawer-backdrop" role="dialog" aria-modal="true" aria-label={`${title} quick documentation`} onClick={onClose}>
       <div className="utah-drawer-sheet" onClick={(e) => e.stopPropagation()}>
         <header className="utah-drawer-head">
-          <div>
+          <div style={{ minWidth: 0 }}>
             <strong>{title}</strong>
             {subtitle && <p>{subtitle}</p>}
           </div>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexShrink: 0 }}>
             {fullUrl && (
               <a href={fullUrl} className="utah-chip-btn">
-                Full Docs Page →
+                Full Docs →
               </a>
             )}
             <button type="button" className="utah-chip-btn" onClick={onClose} aria-label="Close drawer">
@@ -363,7 +364,7 @@ export function UtahDocDrawer({
         </header>
         {chapters.length > 1 && (
           <div className="utah-drawer-tabs">
-            {chapters.slice(0, 8).map((ch) => (
+            {chapters.slice(0, 10).map((ch) => (
               <button
                 key={ch.id}
                 type="button"
@@ -382,6 +383,8 @@ export function UtahDocDrawer({
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(drawerUi, document.body) : drawerUi;
 }
 
 /**

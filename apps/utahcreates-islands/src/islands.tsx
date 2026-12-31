@@ -127,7 +127,7 @@ export function MachineCatalogIsland(props: {
       <UtahCommandMatrix
         items={projects}
         categories={categories}
-        searchPlaceholder={`Search ${projects.length} sovereign machines & harvested docs (press '/')...`}
+        searchPlaceholder={`Search ${projects.length} machines & docs (/)...`}
         renderCard={(raw) => {
           const p = raw as CatalogProject;
           const svg = fallbackMachineSvg(p.machineName || p.title, {

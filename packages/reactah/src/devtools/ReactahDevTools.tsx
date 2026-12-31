@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ReactahStore } from "../core/reactahCore";
 import { useSpring } from "../motion/useSpring";
 import {
@@ -71,16 +72,17 @@ export function ReactahDevTools({
 
   const activeCount = islands.filter((i) => i.visible).length;
 
-  return (
+  const ui = (
     <>
       <button
         type="button"
         className="utah-devtools-pill"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        title="Reactah v1.2 Live Inspector (Ctrl+Shift+U)"
       >
         <span className="utah-devtools-dot" aria-hidden="true" />
-        {open ? "Close Reactah Inspector" : buttonLabel}
+        <span>{open ? "Close Inspector" : "Reactah"}</span>
       </button>
 
       {open && (
@@ -122,4 +124,6 @@ export function ReactahDevTools({
       )}
     </>
   );
+
+  return typeof document !== "undefined" ? createPortal(ui, document.body) : ui;
 }

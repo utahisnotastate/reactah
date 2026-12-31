@@ -190,7 +190,6 @@
 
 @layer utah.islands {
   [data-reactah-island] {
-    isolation: isolate;
     box-sizing: border-box;
   }
 
@@ -235,7 +234,7 @@
   /* Machine Forge Card */
   .utah-forge-card {
     border-radius: 18px;
-    padding: 1.15rem;
+    padding: 1.35rem 1.4rem;
     border: 1.5px solid var(--utah-surface-border, #cbd5e1);
     background: var(--utah-surface-base, #ffffff);
     color: var(--utah-text, #141a22);
@@ -245,25 +244,26 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 0.7rem;
+    gap: 10px;
+    margin-bottom: 0.9rem;
     color: var(--utah-text, #141a22);
   }
-  .utah-forge-head strong { color: var(--utah-text, #141a22); }
+  .utah-forge-head strong { color: var(--utah-text, #141a22); font-size: 1rem; }
   .utah-forge-tag {
     font-size: 0.74rem;
     font-weight: 700;
-    padding: 2px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: oklch(from var(--utah-cyan) l c h / 0.14);
     color: var(--utah-cyan);
+    white-space: nowrap;
   }
   .utah-forge-stage {
     border-radius: 12px;
-    padding: 0.75rem;
+    padding: 0.9rem;
     background: var(--utah-obsidian, #f8fafc);
     border: 1px dashed var(--utah-surface-border, #cbd5e1);
-    margin-bottom: 0.85rem;
+    margin-bottom: 1rem;
   }
   .utah-forge-stage svg {
     display: block;
@@ -271,19 +271,19 @@
     height: auto;
     max-height: 175px;
   }
-  .utah-forge-controls { display: grid; gap: 0.65rem; }
-  .utah-forge-label { display: grid; gap: 4px; font-size: 0.78rem; font-weight: 700; color: var(--utah-text, #141a22); }
+  .utah-forge-controls { display: grid; gap: 0.95rem; }
+  .utah-forge-label { display: grid; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--utah-text, #141a22); }
   .utah-forge-label input {
-    padding: 0.55rem 0.75rem;
+    padding: 0.62rem 0.85rem;
     border-radius: 10px;
     border: 1.5px solid var(--utah-surface-border, #cbd5e1);
     background: var(--utah-surface-base, #fff);
     color: var(--utah-text, #141a22);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 600;
   }
-  .utah-forge-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .utah-forge-swatches { display: flex; gap: 6px; }
+  .utah-forge-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 12px; padding-top: 2px; }
+  .utah-forge-swatches { display: flex; gap: 8px; padding: 3px 0; }
   .utah-swatch {
     width: 24px;
     height: 24px;
@@ -292,7 +292,7 @@
     cursor: pointer;
   }
   .utah-swatch.is-active { box-shadow: 0 0 0 2px var(--utah-surface-base), 0 0 0 4px var(--utah-text); }
-  .utah-forge-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .utah-forge-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* Live Workbench Shell */
   .utah-workbench {
@@ -358,13 +358,15 @@
   /* 3-Rail Multi-Chapter Doc Reader */
   .utah-doc-reader {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 210px;
+    grid-template-columns: 215px minmax(0, 1fr) 195px;
     gap: 1.25rem;
     align-items: start;
   }
   .utah-doc-rail, .utah-doc-toc {
     position: sticky;
-    top: 84px;
+    top: 76px;
+    margin: 0;
+    align-self: start;
     display: grid;
     gap: 0.75rem;
   }
@@ -372,7 +374,9 @@
     border-radius: 14px;
     border: 1px solid var(--utah-surface-border, #cbd5e1);
     background: var(--utah-surface-base, #ffffff);
-    padding: 0.9rem;
+    color: var(--utah-text, #141a22);
+    padding: 1rem;
+    margin: 0;
   }
   .utah-doc-rail-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
   .utah-doc-search {
@@ -411,9 +415,15 @@
     border-radius: 16px;
     border: 1px solid var(--utah-surface-border, #cbd5e1);
     background: var(--utah-surface-base, #ffffff);
-    padding: 1.4rem 1.6rem;
+    color: var(--utah-text, #141a22);
+    padding: 1.5rem 1.75rem;
+    margin: 0;
     min-width: 0;
+    overflow-x: hidden;
   }
+  .utah-doc-prose { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .utah-doc-prose .ms-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+  .utah-doc-prose hr { border: 0; border-top: 1px solid var(--utah-surface-border); margin: 1.35rem 0; }
   .utah-doc-body-head {
     display: flex;
     justify-content: space-between;
@@ -492,34 +502,39 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 1rem 1.25rem;
+    padding: 1.15rem 1.4rem;
     border-bottom: 1px solid var(--utah-surface-border);
   }
-  .utah-drawer-head p { margin: 2px 0 0; font-size: 0.84rem; color: var(--utah-muted); }
+  .utah-drawer-head p { margin: 3px 0 0; font-size: 0.84rem; color: var(--utah-muted); }
   .utah-drawer-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0.7rem 1.25rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 0.75rem 1.4rem;
     border-bottom: 1px solid var(--utah-surface-border);
     background: var(--utah-obsidian);
   }
-  .utah-drawer-body { padding: 1.2rem 1.4rem; overflow-y: auto; flex: 1; }
+  .utah-drawer-tabs .utah-chip-btn { flex: 0 0 auto; white-space: nowrap; }
+  .utah-drawer-body { padding: 1.4rem 1.6rem 3rem; overflow-y: auto; flex: 1; }
 
   /* Command Matrix */
-  .utah-matrix { display: grid; gap: 1rem; }
-  .utah-matrix-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .utah-matrix { display: grid; gap: 1.1rem; }
+  .utah-matrix-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
   .utah-matrix-search {
     flex: 1 1 280px;
-    padding: 0.65rem 0.95rem;
+    height: 42px;
+    box-sizing: border-box;
+    padding: 0 0.95rem;
     border-radius: 12px;
     border: 1.5px solid var(--utah-surface-border);
     background: var(--utah-surface-base);
     color: var(--utah-text);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
   }
-  .utah-matrix-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .utah-matrix-toggles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .utah-matrix-toggles .utah-chip-btn { height: 42px; box-sizing: border-box; padding: 0 0.95rem; }
   .utah-matrix-cats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .utah-cat-pill {
     padding: 0.38rem 0.78rem;
@@ -539,25 +554,28 @@
   .utah-matrix-table th, .utah-matrix-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--utah-surface-border); text-align: left; }
   .utah-table-sub { font-size: 0.82rem; color: var(--utah-muted); }
 
-  /* Floating ReactahDevTools Inspector */
+  /* Floating ReactahDevTools Inspector (compact bottom-left so right-side UI is never occluded) */
   .utah-devtools-pill {
     position: fixed;
-    right: 14px;
+    left: 14px;
     bottom: 14px;
     z-index: 9500;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 0.38rem 0.78rem;
+    padding: 0.36rem 0.75rem;
     border-radius: 999px;
     border: 1.5px solid var(--utah-cyan, #0d9488);
-    background: rgba(13, 17, 23, 0.92);
+    background: rgba(13, 17, 23, 0.88);
     color: #f8fafc;
     font-size: 0.74rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    opacity: 0.86;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
   }
+  .utah-devtools-pill:hover { opacity: 1; transform: translateY(-1px); }
   .utah-devtools-dot {
     width: 8px;
     height: 8px;
@@ -566,7 +584,7 @@
   }
   .utah-devtools-panel {
     position: fixed;
-    right: 14px;
+    left: 14px;
     bottom: 54px;
     z-index: 9500;
     width: min(470px, 92vw);
@@ -611,9 +629,16 @@
     white-space: pre-wrap;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
+    .utah-doc-reader { grid-template-columns: 205px minmax(0, 1fr); }
+    .utah-doc-toc { display: none; }
+  }
+  @media (max-width: 860px) {
     .utah-doc-reader { grid-template-columns: 1fr; }
     .utah-doc-rail, .utah-doc-toc { position: static; }
+    .utah-wb-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.75rem; }
+    .utah-wb-tab { flex: 0 0 auto; white-space: nowrap; }
+    .utah-workbench { padding: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .utah-chip-btn, .utah-island-copy, .utah-forge-stage, .utah-devtools-panel {
