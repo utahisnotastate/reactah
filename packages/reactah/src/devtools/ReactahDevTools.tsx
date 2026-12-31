@@ -1,20 +1,32 @@
 import React, { useEffect, useState } from "react";
 import type { ReactahStore } from "../core/reactahCore";
 import { useSpring } from "../motion/useSpring";
+import {
+  getMountedIslands,
+  SpringPhaseLens,
+  subscribeMountedIslands,
+  type MountedIslandInfo,
+} from "../islands/mountIslands";
 
 /**
  * Drop-in floating OLED inspector overlay toggled with Ctrl+Shift+U.
- * Automatically renders null in production builds.
- * Complexity: Time O(S) where S = registered stores, Space O(|snapshots|).
+ * Set `allowInProd` to true for live showcase sites (e.g. utahcreates.com).
+ * Complexity: Time O(S + I) where S = stores, I = mounted islands.
  */
 export function ReactahDevTools({
   stores,
+  allowInProd = false,
+  buttonLabel = "Reactah DevTools (Ctrl+Shift+U)",
 }: {
   stores: Record<string, ReactahStore<Record<string, unknown>>>;
+  allowInProd?: boolean;
+  buttonLabel?: string;
 }): React.JSX.Element | null {
   const [open, setOpen] = useState(false);
   const [, tick] = useState(0);
-  const ySlide = useSpring(open ? 0 : 120, "snappy");
+  const [islands, setIslands] = useState<MountedIslandInfo[]>(() => getMountedIslands());
+  const [longTasks, setLongTasks] = useState(0);
+  const ySlide = useSpring(open ? 0 : 28, "snappy");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
@@ -23,57 +35,87 @@ export function ReactahDevTools({
         setOpen((v) => !v);
       }
     };
+    const onCustomToggle = (): void => setOpen((v) => !v);
     window.addEventListener("keydown", onKey);
+    window.addEventListener("reactah:toggle-devtools", onCustomToggle);
     const unsubs = Object.values(stores).map((st) => st.subscribe(() => tick((n) => n + 1)));
+    const unsubIslands = subscribeMountedIslands(() => setIslands(getMountedIslands()));
+
+    let perfObs: PerformanceObserver | null = null;
+    if (typeof PerformanceObserver !== "undefined") {
+      try {
+        perfObs = new PerformanceObserver((list) => {
+          setLongTasks((n) => n + list.getEntries().length);
+        });
+        perfObs.observe({ entryTypes: ["longtask"] });
+      } catch {
+        // longtask unsupported in some browsers
+      }
+    }
+
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("reactah:toggle-devtools", onCustomToggle);
       unsubs.forEach((u) => u());
+      unsubIslands();
+      perfObs?.disconnect();
     };
   }, [stores]);
 
   const isProd =
     typeof import.meta !== "undefined" &&
     Boolean((import.meta as unknown as { env?: { PROD?: boolean } }).env?.PROD);
-  if (isProd) {
+  if (isProd && !allowInProd) {
     return null;
   }
+
+  const activeCount = islands.filter((i) => i.visible).length;
 
   return (
     <>
       <button
         type="button"
-        className="rt-btn"
-        style={{ position: "fixed", left: "18px", bottom: "18px", zIndex: 95 }}
+        className="utah-devtools-pill"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
       >
-        {open ? "Hide Reactah DevTools" : "Reactah DevTools (Ctrl+Shift+U)"}
+        <span className="utah-devtools-dot" aria-hidden="true" />
+        {open ? "Close Reactah Inspector" : buttonLabel}
       </button>
 
       {open && (
         <aside
-          aria-label="Reactah Live State Inspector"
-          className="rt-card"
-          style={{
-            position: "fixed",
-            left: "18px",
-            bottom: "68px",
-            width: "min(460px, 92vw)",
-            maxHeight: "56dvh",
-            overflowY: "auto",
-            zIndex: 95,
-            transform: `translateY(${ySlide}px)`,
-          }}
+          aria-label="Reactah Live State & Islands Inspector"
+          className="utah-devtools-panel"
+          style={{ transform: `translateY(${ySlide.toFixed(1)}px)` }}
         >
-          <header style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
-            <strong>Reactah DevTools</strong>
-            <span className="rt-badge">Path B: 127.0.0.1:8723</span>
+          <header className="utah-devtools-head">
+            <strong>Reactah v1.2 DevTools</strong>
+            <span className="utah-devtools-badge">0ms Cloud Egress</span>
           </header>
+
+          <div className="utah-devtools-grid">
+            <div className="utah-devtools-box">
+              <small>Mounted Islands ({activeCount}/{islands.length} visible)</small>
+              <ul>
+                {islands.map((isl) => (
+                  <li key={isl.id}>
+                    <span className={isl.visible ? "is-on" : "is-idle"} />
+                    <code>{isl.name}</code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="utah-devtools-box">
+              <small>120Hz Analytical Spring · LongTasks: {longTasks}</small>
+              <SpringPhaseLens preset="snappy" width={190} height={64} />
+            </div>
+          </div>
+
           {Object.entries(stores).map(([name, store]) => (
-            <div key={name} style={{ marginBottom: "12px" }}>
-              <small style={{ color: "var(--rt-accent)", fontWeight: 700 }}>Store: {name}</small>
-              <pre style={{ margin: "6px 0 0", fontSize: "0.78rem", whiteSpace: "pre-wrap" }}>
-                {JSON.stringify(store.get(), null, 2)}
-              </pre>
+            <div key={name} className="utah-devtools-store">
+              <small>Store: {name}</small>
+              <pre>{JSON.stringify(store.get(), null, 2)}</pre>
             </div>
           ))}
         </aside>

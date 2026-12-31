@@ -56,6 +56,7 @@ export function createStore<T extends Record<string, unknown>>(
     opts.syncTabs && typeof BroadcastChannel !== "undefined"
       ? new BroadcastChannel(`reactah-sync::${name}`)
       : null;
+  let broadcastTimer: ReturnType<typeof setTimeout> | null = null;
 
   const commit = (next: T, broadcast: boolean): void => {
     state = next;
@@ -67,7 +68,18 @@ export function createStore<T extends Record<string, unknown>>(
         // Ignore storage quota errors gracefully
       }
     }
-    if (broadcast && channel) channel.postMessage({ state, version });
+    if (broadcast && channel) {
+      if (broadcastTimer) clearTimeout(broadcastTimer);
+      const snap = state;
+      const ver = version;
+      broadcastTimer = setTimeout(() => {
+        try {
+          channel.postMessage({ state: snap, version: ver });
+        } catch {
+          // Ignore closed channel
+        }
+      }, 50);
+    }
     for (const fn of listeners) fn();
   };
 

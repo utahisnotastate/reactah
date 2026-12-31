@@ -1,7 +1,7 @@
 {
   "name": "reactah",
-  "version": "1.0.0",
-  "description": "Reactah — Trivialize Everything. Bury the Complexity, Promote the Simplicity. Local-first React 19 AI UI framework.",
+  "version": "1.2.0",
+  "description": "Reactah — Trivialize Everything. Bury the Complexity, Promote the Simplicity. Local-first React 19 AI UI framework & Progressive Islands Runtime.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./islands": {
+      "types": "./dist/islands/mountIslands.d.ts",
+      "import": "./dist/islands/mountIslands.js"
     },
     "./core": {
       "types": "./dist/core/reactahCore.d.ts",

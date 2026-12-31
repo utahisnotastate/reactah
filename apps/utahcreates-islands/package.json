@@ -1,0 +1,23 @@
+{
+  "name": "@reactah/utahcreates-islands",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@reactah/utah-design": "1.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "reactah": "1.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

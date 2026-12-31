@@ -1,0 +1,121 @@
+@layer utah.islands {
+  .ms-sim { display: grid; gap: 0.9rem; }
+  .ms-sim-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .ms-sim-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ms-sim-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    background: var(--utah-obsidian, #f8fafc);
+    border: 1px solid var(--utah-surface-border, #cbd5e1);
+    font-size: 0.82rem;
+  }
+  .ms-pass-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  [data-theme="dark"] .ms-pass-chip { color: #34d399; }
+  .ms-warn-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: rgba(239, 68, 68, 0.16);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+  [data-theme="dark"] .ms-warn-chip { color: #f87171; }
+  .ms-sim-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ms-sim-cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .ms-pane {
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--utah-surface-border, #cbd5e1);
+    background: var(--utah-obsidian, #f8fafc);
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .ms-pre {
+    margin: 4px 0 0;
+    padding: 0.75rem;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 0.8rem;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  .ms-textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--utah-surface-border);
+    background: var(--utah-surface-base);
+    color: var(--utah-text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.82rem;
+  }
+  .ms-sliders label { display: grid; gap: 4px; font-size: 0.84rem; font-weight: 700; }
+  .ms-big-metric { font-size: 1.75rem; font-weight: 900; color: var(--utah-cyan, #0d9488); }
+  .ms-muted { font-size: 0.84rem; color: var(--utah-muted, #475569); }
+  .ms-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ms-job-list { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 5px; font-size: 0.82rem; }
+  .ms-job-list li { padding: 5px 8px; border-radius: 8px; background: var(--utah-surface-base); border: 1px solid var(--utah-surface-border); }
+  .ms-lane-express span { color: #dc2626; font-weight: 800; }
+  .ms-lane-standard span { color: #0d9488; font-weight: 800; }
+  .ms-lane-housekeeping span { color: #64748b; font-weight: 800; }
+  .ms-sim-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .ms-mini-card {
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--utah-surface-border);
+    background: var(--utah-surface-base);
+    font-size: 0.82rem;
+    display: grid;
+    gap: 3px;
+  }
+  .ms-file-encrypted { border-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+  .ms-file-restored { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+  .ms-g23-preview { padding: 1rem; border-radius: 12px; border: 2px solid; }
+  .ms-sim-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--utah-surface-border);
+    font-size: 0.84rem;
+  }
+  .ms-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--utah-surface-border); }
+  .ms-reactah-live { display: grid; gap: 1rem; }
+  .ms-spring-track {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--utah-surface-border);
+    margin-top: 8px;
+  }
+  .ms-spring-knob {
+    position: absolute;
+    top: -4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--utah-cyan, #0d9488);
+    transform: translateX(-50%);
+  }
+}

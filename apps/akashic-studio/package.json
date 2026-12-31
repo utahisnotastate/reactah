@@ -12,8 +12,8 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "reactah": "1.0.0",
-    "@reactah/utah-design": "1.0.0"
+    "reactah": "1.2.0",
+    "@reactah/utah-design": "1.2.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

@@ -1,6 +1,6 @@
 {
   "name": "@reactah/utah-design",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Utah Design — Future Disclosure Akashic Horizon evolution of Material Design for Reactah, inspired by utahcreates.com.",
   "type": "module",
   "main": "./dist/index.js",

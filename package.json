@@ -1,8 +1,8 @@
 {
   "name": "reactah-monorepo",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "Reactah — Local-first React 19 AI UI framework with deterministic World-A math kernels, Rust/Python engines, and stateless Path B MCP 2026-07-28 tooling.",
+  "description": "Reactah — Local-first React 19 AI UI framework with Progressive Islands Runtime, deterministic World-A math kernels, Rust/Python engines, and stateless Path B MCP 2026-07-28 tooling.",
   "workspaces": [
     "packages/*",
     "apps/*",
@@ -12,8 +12,9 @@
     "dev": "npm --workspace @reactah/studio run dev",
     "dev:saas": "npm --workspace @reactah/template-utah-saas run dev",
     "dev:creator": "npm --workspace @reactah/template-creator-studio run dev",
-    "build": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/studio run build && npm --workspace @reactah/template-utah-saas run build && npm --workspace @reactah/template-creator-studio run build",
-    "typecheck": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/studio run typecheck && npm --workspace @reactah/template-utah-saas run typecheck && npm --workspace @reactah/template-creator-studio run typecheck",
+    "build:islands": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/utahcreates-islands run build",
+    "build": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/utahcreates-islands run build && npm --workspace @reactah/studio run build && npm --workspace @reactah/template-utah-saas run build && npm --workspace @reactah/template-creator-studio run build",
+    "typecheck": "npm --workspace reactah run build && npm --workspace @reactah/utah-design run build && npm --workspace @reactah/utahcreates-islands run typecheck && npm --workspace @reactah/studio run typecheck && npm --workspace @reactah/template-utah-saas run typecheck && npm --workspace @reactah/template-creator-studio run typecheck",
     "docs": "node scripts/gen_docs_from_source.mjs",
     "verify:rebrand": "node scripts/verify_rebrand.mjs",
     "verify:rust": "cargo test --manifest-path crates/reactah_kernel/Cargo.toml",

@@ -11,3 +11,15 @@ export {
   UtahPricingCard,
 } from "./components/UtahPrimitives";
 export type { UtahVariant } from "./components/UtahPrimitives";
+export {
+  UtahCommandMatrix,
+  UtahDocDrawer,
+  UtahDocReader,
+  UtahMachineForge,
+  UtahWorkbenchShell,
+} from "./components/UtahShowcase";
+export type {
+  CommandItem,
+  DocChapter,
+  WorkbenchTab,
+} from "./components/UtahShowcase";
